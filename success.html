@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Success</title>
+    <style>
+      body { font-family: sans-serif; padding: 30px; }
+      .card {
+        max-width: 520px;
+        border: 1px solid #ddd;
+        border-radius: 12px;
+        padding: 18px;
+      }
+      .row { margin: 10px 0; }
+      .key { font-weight: 700; }
+      a { color: #f2796e; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h2>Registration Success</h2>
+      <div class="row"><span class="key">Username:</span> <span id="u"></span></div>
+      <div class="row"><span class="key">Email:</span> <span id="e"></span></div>
+
+      <p>
+        <a href="index.html" onclick="localStorage.removeItem('registrationData')">
+          Back (clear saved data)
+        </a>
+      </p>
+    </div>
+
+    <script>
+      const raw = localStorage.getItem("registrationData");
+      if (!raw) {
+        document.getElementById("u").textContent = "(no data)";
+        document.getElementById("e").textContent = "(no data)";
+      } else {
+        const data = JSON.parse(raw);
+        document.getElementById("u").textContent = data.username || "";
+        document.getElementById("e").textContent = data.email || "";
+      }
+    </script>
+  </body>
+</html>
